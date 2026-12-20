@@ -1,0 +1,120 @@
+html[data-compact='true'],
+html[data-compact='true'] body {
+  background: transparent;
+}
+
+.app-root[data-compact='true'] {
+  background: transparent;
+}
+
+.compact-root {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: drag;
+}
+
+.compact-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-app-region: no-drag;
+  transition:
+    filter var(--transition-base),
+    transform var(--transition-fast);
+}
+
+.compact-orb > span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.compact-orb__halo {
+  inset: -16%;
+  /* app-region is inherited; keep the oversized halo area draggable instead of subtracting from the root. */
+  -webkit-app-region: drag;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 68%);
+  opacity: 0.6;
+  filter: blur(4px);
+  animation: compact-halo-pulse 4s ease-in-out infinite;
+}
+
+.compact-orb__ring {
+  inset: 0;
+  border: 2px solid var(--orb-a);
+  border-top-color: var(--orb-b);
+  box-shadow:
+    0 0 14px var(--glow),
+    inset 0 0 12px var(--glow);
+}
+
+.compact-orb__core {
+  inset: 22%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--orb-core) 0%,
+    var(--orb-b) 40%,
+    var(--orb-a) 75%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 18px var(--glow),
+    inset 0 0 10px var(--orb-core);
+}
+
+.compact-orb:hover {
+  filter: drop-shadow(0 0 14px var(--glow));
+}
+
+.compact-orb:hover .compact-orb__halo {
+  opacity: 0.95;
+}
+
+.compact-orb:active {
+  transform: translateY(1px);
+}
+
+@keyframes compact-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+[data-fx='off'] .compact-orb,
+[data-fx='off'] .compact-orb > span,
+[data-reduced-motion='true'] .compact-orb,
+[data-reduced-motion='true'] .compact-orb > span,
+[data-os-reduced-motion='true'] .compact-orb,
+[data-os-reduced-motion='true'] .compact-orb > span {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compact-orb,
+  .compact-orb > span {
+    animation: none !important;
+    transition: none !important;
+  }
+}

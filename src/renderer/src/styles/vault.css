@@ -1,0 +1,309 @@
+.vault-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 980px;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.vault-view__header {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vault-view__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vault-view__eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.vault-view__title {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.vault-view__count {
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.vault-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 2px;
+  overflow-y: auto;
+}
+
+.vault-section {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vault-section__title {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vault-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vault-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  backdrop-filter: blur(var(--panel-blur));
+}
+
+.vault-stat__value {
+  margin: 0;
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vault-stat__label {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.vault-achievements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vault-achievement {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 16%);
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.vault-achievement__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vault-achievement__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 22%);
+  color: var(--text-faint);
+}
+
+.vault-achievement__state {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.vault-achievement__title {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.vault-achievement__description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.vault-achievement__hint {
+  margin: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.45;
+}
+
+.vault-achievement--locked .vault-achievement__title {
+  color: var(--text-muted);
+}
+
+.vault-achievement--locked .vault-achievement__description {
+  color: var(--text-faint);
+}
+
+.vault-achievement--unlocked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.vault-achievement--unlocked .vault-achievement__icon {
+  border-color: var(--accent);
+  background: rgb(0 0 0 / 22%);
+  color: var(--accent-strong);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.vault-achievement--unlocked .vault-achievement__state {
+  color: var(--accent-strong);
+}
+
+.vault-achievement--unlocked .vault-achievement__title {
+  color: var(--text);
+}
+
+.vault-achievement--unlocked .vault-achievement__description {
+  color: var(--text-muted);
+}
+
+.vault-achievement--secret.vault-achievement--locked {
+  border-style: dashed;
+  background: rgb(0 0 0 / 8%);
+}
+
+.vault-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vault-theme {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 16%);
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.vault-theme--unlocked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.vault-theme__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vault-theme__name {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.vault-theme--unlocked .vault-theme__name {
+  color: var(--text);
+}
+
+.vault-theme__state {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+}
+
+.vault-theme--unlocked .vault-theme__state {
+  color: var(--accent-strong);
+}
+
+.vault-theme__hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+  .vault-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vault-achievements,
+  .vault-themes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-achievement,
+  .vault-theme {
+    transition: none;
+  }
+}
+
+[data-fx='off'] .vault-achievement,
+[data-fx='off'] .vault-theme,
+[data-reduced-motion='true'] .vault-achievement,
+[data-reduced-motion='true'] .vault-theme {
+  transition: none;
+}

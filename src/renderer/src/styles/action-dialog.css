@@ -1,0 +1,140 @@
+.action-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(2 6 12 / 62%);
+  backdrop-filter: blur(6px);
+  animation: action-dialog-fade 160ms ease both;
+}
+
+.action-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+  padding: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-panel);
+  color: var(--text);
+  animation: action-dialog-in 160ms ease both;
+}
+
+.action-dialog__eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.action-dialog__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.action-dialog__title {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.action-dialog__tool {
+  flex: none;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.action-dialog__details {
+  max-height: 240px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.action-dialog__risk {
+  margin: 0;
+  color: var(--warning);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.action-dialog__countdown {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.action-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+@keyframes action-dialog-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes action-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+[data-fx='off'] .action-dialog,
+[data-fx='off'] .action-dialog__panel,
+[data-reduced-motion='true'] .action-dialog,
+[data-reduced-motion='true'] .action-dialog__panel,
+[data-os-reduced-motion='true'] .action-dialog,
+[data-os-reduced-motion='true'] .action-dialog__panel {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-dialog,
+  .action-dialog__panel {
+    animation: none;
+  }
+}

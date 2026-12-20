@@ -1,0 +1,109 @@
+.standby-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  animation: standby-fade-in 400ms ease-out both;
+}
+
+.standby-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.standby-ring--outer {
+  width: 560px;
+  height: 560px;
+  border-top-color: var(--accent);
+  animation: standby-spin 26s linear infinite;
+}
+
+.standby-ring--mid {
+  width: 420px;
+  height: 420px;
+  border-top-color: var(--accent-strong);
+  border-left-color: var(--border-strong);
+  animation: standby-spin 40s linear infinite reverse;
+}
+
+.standby-ring--inner {
+  width: 280px;
+  height: 280px;
+  border-top-color: var(--glow);
+  border-bottom-color: var(--border-strong);
+  animation: standby-spin 58s linear infinite;
+}
+
+.standby-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.standby-clock {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: clamp(72px, 16vw, 160px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 28px var(--glow);
+  font-variant-numeric: tabular-nums;
+}
+
+.standby-label {
+  margin: 0;
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+}
+
+@keyframes standby-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes standby-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+[data-fx='off'] .standby-ring,
+[data-fx='off'] .standby-screen,
+[data-reduced-motion='true'] .standby-ring,
+[data-reduced-motion='true'] .standby-screen,
+[data-os-reduced-motion='true'] .standby-ring,
+[data-os-reduced-motion='true'] .standby-screen {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .standby-ring,
+  .standby-screen {
+    animation: none;
+  }
+}

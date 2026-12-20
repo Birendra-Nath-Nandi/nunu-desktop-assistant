@@ -1,0 +1,199 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, var(--accent-soft), transparent 42%),
+    radial-gradient(circle at 50% 50%, var(--orb-a), transparent 68%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.boot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    rgb(0 0 0 / 100%) 3px 4px
+  );
+  opacity: var(--scanline-opacity);
+  pointer-events: none;
+}
+
+.boot__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 28px 24px 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(var(--panel-blur));
+}
+
+.boot__mark {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 0 18px var(--glow));
+}
+
+.boot__mark-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--orb-a);
+  border-top-color: var(--orb-b);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: boot-spin 3s linear infinite;
+}
+
+.boot__mark-core {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--orb-core), var(--orb-b) 45%, var(--orb-a));
+  box-shadow: 0 0 22px var(--glow);
+  animation: boot-core-pulse 1.2s ease-in-out infinite;
+}
+
+.boot__wordmark {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+
+.boot__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.boot__line {
+  margin: 0;
+  animation: boot-line-in 220ms ease-out both;
+}
+
+.boot__progress {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.boot__progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--glow);
+  transform-origin: left center;
+  animation: boot-progress 2.2s linear both;
+}
+
+.boot__label {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+[data-fx='off'] .boot__mark-ring,
+[data-fx='off'] .boot__mark-core,
+[data-fx='off'] .boot__line,
+[data-fx='off'] .boot__progress-fill,
+[data-reduced-motion='true'] .boot__mark-ring,
+[data-reduced-motion='true'] .boot__mark-core,
+[data-reduced-motion='true'] .boot__line,
+[data-reduced-motion='true'] .boot__progress-fill,
+[data-os-reduced-motion='true'] .boot__mark-ring,
+[data-os-reduced-motion='true'] .boot__mark-core,
+[data-os-reduced-motion='true'] .boot__line,
+[data-os-reduced-motion='true'] .boot__progress-fill {
+  animation: none;
+}
+
+[data-fx='off'] .boot__progress-fill,
+[data-reduced-motion='true'] .boot__progress-fill,
+[data-os-reduced-motion='true'] .boot__progress-fill {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot__mark-ring,
+  .boot__mark-core,
+  .boot__line,
+  .boot__progress-fill {
+    animation: none;
+  }
+
+  .boot__progress-fill {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes boot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes boot-core-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes boot-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes boot-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

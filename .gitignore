@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+release/
+coverage/
+*.log
+.env
+.env.*
+data/
+.userdata/
+.DS_Store
+Thumbs.db

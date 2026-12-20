@@ -1,0 +1,165 @@
+.titlebar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  height: var(--titlebar-h);
+  padding-left: 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(var(--panel-blur));
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.titlebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.titlebar__mark {
+  position: relative;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--orb-core) 0 16%,
+    var(--orb-b) 18% 32%,
+    var(--orb-a) 34% 50%,
+    transparent 52%
+  );
+  box-shadow: 0 0 14px var(--glow);
+}
+
+.titlebar__mark::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.titlebar__wordmark {
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+
+.titlebar__divider {
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.titlebar__view {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.titlebar__clock-group {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.titlebar__clock {
+  color: var(--text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.titlebar__date {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.titlebar__controls {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 12px;
+  height: 100%;
+  min-width: 0;
+}
+
+.titlebar__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar__chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.titlebar__buttons {
+  display: flex;
+  height: 100%;
+}
+
+.titlebar__button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: var(--titlebar-h);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+  -webkit-app-region: no-drag;
+}
+
+.titlebar__button:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.titlebar__button:active {
+  background: var(--border);
+  color: var(--accent-strong);
+}
+
+.titlebar__button--close:hover {
+  color: var(--danger);
+}

@@ -1,0 +1,379 @@
+.orb {
+  --orb-size: 128px;
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--orb-core);
+  cursor: pointer;
+  isolation: isolate;
+  overflow: visible;
+  transition:
+    filter var(--transition-base),
+    transform var(--transition-fast);
+}
+
+.orb[data-size='sm'] {
+  --orb-size: 44px;
+}
+
+.orb[data-size='md'] {
+  --orb-size: 128px;
+}
+
+.orb[data-size='lg'] {
+  --orb-size: 208px;
+}
+
+.orb:hover {
+  filter: drop-shadow(0 0 calc(var(--orb-size) * 0.08) var(--glow));
+}
+
+.orb:active {
+  transform: translateY(1px);
+}
+
+.orb > span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orb__halo {
+  inset: -14%;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 68%);
+  opacity: 0.55;
+  filter: blur(calc(var(--orb-size) * 0.02));
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base);
+}
+
+.orb:hover .orb__halo {
+  opacity: 0.9;
+  transform: scale(1.04);
+}
+
+.orb__ring-outer {
+  inset: 0;
+  border: 2px solid var(--orb-a);
+  border-top-color: var(--orb-b);
+  border-right-color: transparent;
+  box-shadow:
+    0 0 calc(var(--orb-size) * 0.1) var(--glow),
+    inset 0 0 calc(var(--orb-size) * 0.08) var(--glow);
+  animation: orb-spin 18s linear infinite;
+}
+
+.orb__ring-mid {
+  inset: 11%;
+  border: 1px solid var(--border-strong);
+  border-left-color: var(--orb-b);
+  border-bottom-color: transparent;
+  animation: orb-spin-reverse 26s linear infinite;
+}
+
+.orb__ring-inner {
+  inset: 24%;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 calc(var(--orb-size) * 0.06) var(--glow) inset,
+    0 0 calc(var(--orb-size) * 0.05) var(--glow);
+}
+
+.orb__core {
+  inset: 31%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--orb-core) 0%,
+    var(--orb-b) 38%,
+    var(--orb-a) 72%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 calc(var(--orb-size) * 0.16) var(--glow),
+    0 0 calc(var(--orb-size) * 0.36) var(--glow),
+    inset 0 0 calc(var(--orb-size) * 0.08) var(--orb-core);
+  animation: orb-core-pulse 4s ease-in-out infinite;
+}
+
+.orb__spark {
+  inset: 40%;
+  background: radial-gradient(circle, var(--orb-core) 0%, transparent 72%);
+  opacity: 0.9;
+  filter: blur(1px);
+  animation: orb-spark-pulse 4s ease-in-out infinite;
+}
+
+/* Thinking: faster rings, dashed orbit, accent glow. */
+.orb[data-state='thinking'] .orb__halo {
+  background: radial-gradient(circle, var(--accent-soft) 0%, var(--glow) 30%, transparent 68%);
+  opacity: 0.85;
+}
+
+.orb[data-state='thinking'] .orb__ring-outer {
+  border-color: var(--accent);
+  border-style: dashed;
+  animation-duration: 3s;
+  box-shadow: 0 0 calc(var(--orb-size) * 0.12) var(--glow);
+}
+
+.orb[data-state='thinking'] .orb__ring-mid {
+  border-color: var(--accent-strong);
+  border-style: dashed;
+  animation-duration: 5s;
+}
+
+.orb[data-state='thinking'] .orb__ring-inner {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 calc(var(--orb-size) * 0.08) var(--glow) inset,
+    0 0 calc(var(--orb-size) * 0.06) var(--accent);
+}
+
+.orb[data-state='thinking'] .orb__core {
+  animation-duration: 1.2s;
+  box-shadow:
+    0 0 calc(var(--orb-size) * 0.18) var(--accent),
+    0 0 calc(var(--orb-size) * 0.38) var(--glow);
+}
+
+/* Listening: halo breathing and a solid accent outer ring. */
+.orb[data-state='listening'] .orb__halo {
+  background: radial-gradient(circle, var(--accent-soft) 0%, var(--glow) 34%, transparent 70%);
+  animation: orb-listen-breathe 1.4s ease-in-out infinite;
+}
+
+.orb[data-state='listening'] .orb__ring-outer {
+  border-color: var(--accent);
+  border-style: solid;
+  box-shadow:
+    0 0 calc(var(--orb-size) * 0.12) var(--glow),
+    inset 0 0 calc(var(--orb-size) * 0.08) var(--accent-soft);
+}
+
+.orb[data-state='listening'] .orb__ring-mid {
+  border-color: var(--accent-strong);
+  border-bottom-color: var(--accent-strong);
+}
+
+/* Speaking: bright --orb-b core with rings pulsing outward. */
+.orb[data-state='speaking'] .orb__halo {
+  background: radial-gradient(circle, var(--orb-b) 0%, var(--glow) 32%, transparent 70%);
+  opacity: 0.8;
+}
+
+.orb[data-state='speaking'] .orb__ring-outer {
+  border-color: var(--orb-b);
+  animation: orb-speak-pulse 1s ease-out infinite;
+}
+
+.orb[data-state='speaking'] .orb__ring-mid {
+  border-color: var(--orb-b);
+  animation: orb-speak-pulse 1s ease-out 0.2s infinite;
+}
+
+.orb[data-state='speaking'] .orb__core {
+  background: radial-gradient(
+    circle at 38% 32%,
+    var(--orb-core) 0%,
+    var(--orb-b) 48%,
+    var(--orb-a) 82%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 calc(var(--orb-size) * 0.2) var(--orb-b),
+    0 0 calc(var(--orb-size) * 0.42) var(--glow);
+  animation-duration: 1s;
+}
+
+.orb[data-state='speaking'] .orb__spark {
+  animation-duration: 1s;
+}
+
+/* Alert: warning ring flash with a red-ish core, limited to two pulses. */
+.orb[data-state='alert'] .orb__halo {
+  background: radial-gradient(circle, var(--warning) 0%, transparent 68%);
+  opacity: 0.55;
+}
+
+.orb[data-state='alert'] .orb__ring-outer {
+  border-color: var(--warning);
+  box-shadow: 0 0 calc(var(--orb-size) * 0.12) var(--warning);
+  animation: orb-alert-flash 0.55s ease-in-out 2;
+}
+
+.orb[data-state='alert'] .orb__ring-mid {
+  border-color: var(--warning);
+  border-bottom-color: var(--warning);
+  animation: orb-alert-flash 0.55s ease-in-out 2;
+}
+
+.orb[data-state='alert'] .orb__ring-inner {
+  border-color: var(--warning);
+  box-shadow: 0 0 calc(var(--orb-size) * 0.06) var(--warning) inset;
+}
+
+.orb[data-state='alert'] .orb__core {
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--orb-core) 0%,
+    var(--warning) 32%,
+    var(--danger) 72%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 calc(var(--orb-size) * 0.18) var(--danger),
+    0 0 calc(var(--orb-size) * 0.36) var(--warning);
+  animation: orb-alert-flash 0.55s ease-in-out 2;
+}
+
+.orb[data-state='alert'] .orb__spark {
+  background: radial-gradient(circle, var(--warning) 0%, transparent 72%);
+  animation: orb-alert-flash 0.55s ease-in-out 2;
+}
+
+[data-theme='ultron'] .orb__ring-mid {
+  border-style: dashed;
+}
+
+[data-theme='ultron'] .orb__ring-inner {
+  border-radius: 0;
+  clip-path: polygon(
+    50% 0%,
+    57% 14%,
+    71% 5%,
+    70% 21%,
+    86% 17%,
+    80% 32%,
+    96% 38%,
+    84% 49%,
+    99% 60%,
+    82% 65%,
+    89% 81%,
+    73% 78%,
+    68% 94%,
+    55% 84%,
+    46% 99%,
+    41% 83%,
+    25% 90%,
+    28% 74%,
+    11% 72%,
+    20% 58%,
+    3% 47%,
+    18% 40%,
+    12% 24%,
+    29% 26%,
+    34% 9%,
+    46% 18%
+  );
+}
+
+[data-fx='off'] .orb,
+[data-fx='off'] .orb > span,
+[data-reduced-motion='true'] .orb,
+[data-reduced-motion='true'] .orb > span,
+[data-os-reduced-motion='true'] .orb,
+[data-os-reduced-motion='true'] .orb > span {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+[data-fx='off'] .orb:hover .orb__halo,
+[data-reduced-motion='true'] .orb:hover .orb__halo,
+[data-os-reduced-motion='true'] .orb:hover .orb__halo {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .orb > span {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .orb:hover .orb__halo {
+    transform: none;
+  }
+}
+
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes orb-core-pulse {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orb-spark-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes orb-listen-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes orb-speak-pulse {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes orb-alert-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}

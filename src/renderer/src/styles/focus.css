@@ -1,0 +1,112 @@
+.focus-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.focus-overlay__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.focus-overlay__eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.focus-ring {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: grid;
+  place-items: center;
+}
+
+.focus-ring__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.focus-ring__track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 6;
+}
+
+.focus-ring__progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px var(--glow));
+  transition: stroke-dashoffset 250ms linear;
+}
+
+.focus-ring__center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.focus-countdown {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-overlay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+[data-fx='off'] .focus-ring,
+[data-fx='off'] .focus-ring__progress,
+[data-fx='off'] .focus-ring .orb,
+[data-fx='off'] .focus-ring .orb > span,
+[data-reduced-motion='true'] .focus-ring,
+[data-reduced-motion='true'] .focus-ring__progress,
+[data-reduced-motion='true'] .focus-ring .orb,
+[data-reduced-motion='true'] .focus-ring .orb > span,
+[data-os-reduced-motion='true'] .focus-ring,
+[data-os-reduced-motion='true'] .focus-ring__progress,
+[data-os-reduced-motion='true'] .focus-ring .orb,
+[data-os-reduced-motion='true'] .focus-ring .orb > span {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-ring,
+  .focus-ring__progress,
+  .focus-ring .orb,
+  .focus-ring .orb > span {
+    animation: none !important;
+    transition: none !important;
+  }
+}

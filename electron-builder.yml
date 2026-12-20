@@ -1,0 +1,36 @@
+appId: com.nunu.desktop
+productName: Nunu
+copyright: Copyright (c) 2026 Nunu contributors
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: resources
+    to: resources
+    filter:
+      - icon.png
+      - icon.ico
+      - tray.png
+asar: true
+npmRebuild: false
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Nunu
+portable:
+  artifactName: Nunu-${version}-portable.${ext}

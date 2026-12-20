@@ -1,0 +1,134 @@
+.message-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  max-width: min(100%, 720px);
+  position: relative;
+}
+
+.message-bubble--user {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+}
+
+.message-bubble--assistant {
+  align-self: flex-start;
+  background: var(--panel);
+  backdrop-filter: blur(var(--panel-blur));
+}
+
+.message-bubble--error {
+  border-color: var(--danger);
+}
+
+.message-bubble__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.message-bubble__role {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.message-bubble__time {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-faint);
+}
+
+.message-bubble__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  width: fit-content;
+}
+
+.message-bubble__tool--accent {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.message-bubble__tool--success {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.message-bubble__tool--danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.message-bubble__content {
+  min-width: 0;
+}
+
+.message-bubble__text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-bubble__cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent);
+  animation: message-cursor 1s steps(1, end) infinite;
+}
+
+@keyframes message-cursor {
+  0%, 50% {
+    opacity: 1;
+  }
+  50.01%, 100% {
+    opacity: 0;
+  }
+}
+
+.message-bubble__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+
+.message-bubble__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-end;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.message-bubble__copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-bubble__cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

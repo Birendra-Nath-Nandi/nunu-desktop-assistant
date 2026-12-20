@@ -1,0 +1,94 @@
+html.theme-transition::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 45%,
+    var(--accent-soft),
+    transparent 58%,
+    var(--glow)
+  );
+  animation: theme-flash-fade 520ms ease-out forwards;
+}
+
+html.theme-transition::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 151;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 46px,
+    var(--accent-soft) 46px 52px,
+    transparent 52px 120px
+  );
+  mix-blend-mode: screen;
+  animation: theme-glitch-jitter 520ms steps(2, end) 4;
+}
+
+html.theme-fade::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  background: var(--accent-soft);
+  animation: theme-fade-out 200ms ease-out forwards;
+}
+
+@keyframes theme-flash-fade {
+  0% {
+    opacity: 0.92;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes theme-glitch-jitter {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: translate(0, 0);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-8px, 2px);
+  }
+
+  40% {
+    opacity: 0.7;
+    transform: translate(6px, -3px);
+  }
+
+  60% {
+    opacity: 0.95;
+    transform: translate(-4px, 1px);
+  }
+
+  80% {
+    opacity: 0.8;
+    transform: translate(8px, -2px);
+  }
+}
+
+@keyframes theme-fade-out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition::before {
+    animation: none;
+  }
+}
