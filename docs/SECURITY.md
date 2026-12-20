@@ -101,7 +101,7 @@ Do not open a public issue for a security problem. Use GitHub private vulnerabil
 
 ## 10. Accepted v1 limitations
 
-- No code signing (SmartScreen warning possible) and no auto-update.
+- Local builds are unsigned. Release builds are signed through SignPath Foundation (see [`CODE_SIGNING.md`](CODE_SIGNING.md)). No auto-update.
 - API key encrypted with OS user-bound `safeStorage`; other local data is plain SQLite/JSON.
 - No sandboxing of the chosen AI provider; the user is responsible for the endpoint.
 - Prompt injection cannot cause privileged actions beyond the nine confirmed tools.

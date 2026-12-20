@@ -16,7 +16,8 @@ npm run verify
 
 - Requires Windows 10/11, Node 26+, npm 12+.
 - `npm run verify` runs guard → typecheck → lint → tests → build.
-- `npm run package:win` builds the unsigned Windows package into `release/`.
+- `npm run package:win` builds the unsigned Windows package locally into `release/`.
+- Release packages are signed through SignPath Foundation. See [`docs/CODE_SIGNING.md`](docs/CODE_SIGNING.md) for the code signing policy and release steps.
 
 ## Documentation map
 
@@ -30,6 +31,7 @@ npm run verify
 | [`docs/STACK.md`](docs/STACK.md) | Pinned dependencies, scripts, environment |
 | [`docs/TESTING.md`](docs/TESTING.md) | Verification loop and test rules |
 | [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md) | Manual release checklist |
+| [`docs/CODE_SIGNING.md`](docs/CODE_SIGNING.md) | Code signing policy and signed release setup |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Setup, checks, and pull request rules |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Community behavior rules |
 

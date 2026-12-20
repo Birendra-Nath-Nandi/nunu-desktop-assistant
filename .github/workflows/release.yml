@@ -1,0 +1,125 @@
+name: Release Windows
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+
+      - name: Read version
+        shell: pwsh
+        run: |
+          $version = node -p "require('./package.json').version"
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match package.json version $version"
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - run: npm ci
+      - run: npm run verify
+
+      - name: Build unpacked app
+        run: npx electron-builder --win --x64 --dir --config electron-builder.yml
+
+      - name: Upload unsigned app
+        id: upload-unsigned-app
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-app
+          path: release/win-unpacked/Nunu.exe
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Sign app
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_APP_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned-app.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1800
+          output-artifact-directory: signed-app
+          parameters: |
+            version: "${{ env.VERSION }}"
+
+      - name: Put signed app in unpacked build
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'signed-app/Nunu.exe')) { throw 'Signed app is missing' }
+          Copy-Item 'signed-app/Nunu.exe' 'release/win-unpacked/Nunu.exe' -Force
+
+      - name: Build installers around signed app
+        run: npx electron-builder --win nsis portable --x64 --prepackaged release/win-unpacked --config electron-builder.yml
+
+      - name: Upload unsigned installers
+        id: upload-unsigned-installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-installers
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Sign installers
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_INSTALLER_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned-installers.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1800
+          output-artifact-directory: signed-installers
+          parameters: |
+            version: "${{ env.VERSION }}"
+
+      - name: Put signed installers in release folder
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem 'signed-installers/*.exe'
+          if ($files.Count -ne 2) { throw "Expected 2 signed installers, found $($files.Count)" }
+          $files | Copy-Item -Destination 'release' -Force
+
+      - name: Check signatures
+        shell: pwsh
+        run: |
+          $files = @(
+            "release/Nunu Setup $env:VERSION.exe",
+            "release/Nunu-$env:VERSION-portable.exe"
+          )
+          foreach ($file in $files) {
+            if (-not (Test-Path $file)) { throw "Missing $file" }
+            $sig = Get-AuthenticodeSignature -FilePath $file
+            Write-Host "$file : $($sig.Status) : $($sig.SignerCertificate.Subject)"
+            if ($sig.Status -ne 'Valid') { throw "Invalid signature for $file" }
+          }
+
+      - name: Publish signed release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:GITHUB_REF_NAME --draft --title "Nunu $env:GITHUB_REF_NAME" --generate-notes
+          }
+          gh release upload $env:GITHUB_REF_NAME "release/Nunu Setup $env:VERSION.exe" "release/Nunu-$env:VERSION-portable.exe" --clobber

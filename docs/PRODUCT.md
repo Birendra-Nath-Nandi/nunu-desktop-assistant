@@ -137,7 +137,7 @@ Three steps in one modal, skippable at any point; skipping keeps defaults and st
 
 ## 6. Explicit non-goals for v1.0
 
-- Always-on wake word, cloud sync, mobile app, plugin marketplace, multi-user profiles, auto-update, code signing, Linux/macOS packaging, GitHub release automation (PR/issue bots, deployment bots), telemetry, analytics, remote logging, raw LLM shell/file access, arbitrary custom tool creation.
+- Always-on wake word, cloud sync, mobile app, plugin marketplace, multi-user profiles, auto-update, Linux/macOS packaging, release bots (PR/issue bots, deployment bots), telemetry, analytics, remote logging, raw LLM shell/file access, arbitrary custom tool creation.
 
 ## 7. Definition of done for v1.0
 

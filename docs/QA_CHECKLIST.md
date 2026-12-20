@@ -76,6 +76,7 @@ Run before a release, on Windows 10/11, with `npm run build` complete.
 
 ## Packaging
 - [ ] `npm run package:win` succeeds; artifact exists under `release/`.
+- [ ] For a signed GitHub release: both release files show `Valid` in `Get-AuthenticodeSignature` with signer `SignPath Foundation`.
 - [ ] Installed/portable app launches, shows the HUD, and stores data in `%APPDATA%\Nunu`.
 - [ ] `npm run smoke` passes.
 - [ ] `npm run verify` passes.

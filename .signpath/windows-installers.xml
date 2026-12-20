@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Signs the NSIS installer and portable executable built from the signed app. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" default-value="0.1.0" />
+  </parameters>
+  <zip-file>
+    <pe-file
+      path="*.exe"
+      product-name="Nunu"
+      product-version="${version}"
+      min-matches="2"
+      max-matches="2"
+    >
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

@@ -24,5 +24,5 @@ These are the locked decisions for v1.0.
 | D18 | No new dependencies after baseline | Keeps the dependency surface small and predictable. |
 | D19 | Model context = system prompt + last 20 conversation messages + current message; memory newest 20 facts within 4000 chars; history stored forever locally | Simple, bounded tokens, predictable tests. |
 | D20 | Reminder/timer scheduling in main with persisted rows; overdue items fire at startup | Survives reloads; no background service needed. |
-| D21 | Unsigned Windows package (NSIS + portable) via electron-builder | Code signing costs money; documented SmartScreen warning. |
+| D21 | Windows package (NSIS + portable) via electron-builder; local builds unsigned, release builds signed through SignPath Foundation | Free OSS signing removes the unknown-publisher warning; SignPath Foundation is the publisher. |
 | D22 | English only, 24-hour clock, DuckDuckGo search, ISO-like local display `DD MMM YYYY` | No localization or search-provider settings in v1. |
