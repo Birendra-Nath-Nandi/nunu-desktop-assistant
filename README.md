@@ -35,7 +35,11 @@ Screenshots of Nunu running on Windows, captured from a clean demo profile with 
 | **Free LLM API — connection test** | **Free LLM API — chat reply** |
 | ![Free LLM API connection test](docs/screenshots/34-settings-brain-freellm.png) | ![Free LLM API chat reply](docs/screenshots/35-chat-freellm.png) |
 
-All 34 screenshots are in [`docs/screenshots/`](docs/screenshots). Regenerate them with `npm run build && FREELLM_API_KEY=<key> node scripts/capture-showcase.mjs`.
+**Ultron Protocol** — the same Free LLM API brain, now speaking as ULTRON in its own rude way:
+
+![Ultron Protocol chat reply](docs/screenshots/36-chat-ultron.png)
+
+All 35 screenshots are in [`docs/screenshots/`](docs/screenshots). Regenerate them with `npm run build && FREELLM_API_KEY=<key> node scripts/capture-showcase.mjs`.
 
 ## Quick start
 

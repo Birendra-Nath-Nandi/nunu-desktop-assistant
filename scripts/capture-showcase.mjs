@@ -300,6 +300,14 @@ try {
   await sendAndWaitReply('Hello Nunu, what can you do?')
   await shot('35-chat-freellm', 500)
 
+  // Ultron Protocol: real Free LLM API reply in the Ultron persona
+  await pickTheme('Ultron')
+  await nav('Chat')
+  await page.waitForTimeout(500)
+  await send('/new', 500)
+  await sendAndWaitReply('Hello Ultron. What do you think of me?')
+  await shot('36-chat-ultron', 500)
+
   if (pageErrors.length > 0) {
     console.error(`Page errors: ${pageErrors.join('; ')}`)
     process.exitCode = 1
