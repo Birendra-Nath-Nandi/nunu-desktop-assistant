@@ -6,6 +6,37 @@
 - Works offline for notes, todos, memory, timers, reminders, app launch, search, clipboard, and system status. It will still act unimpressed.
 - Bring your own free LLM API key (any OpenAI-compatible endpoint) or run Ollama locally.
 
+## Showcase
+
+Screenshots of Nunu running on Windows, captured from a clean demo profile with no personal data. The connection shots show real replies from a local Ollama model and from the Free LLM API preset.
+
+| | |
+| --- | --- |
+| ![Boot sequence](docs/screenshots/01-boot-sequence.png) **Boot sequence** | ![Chat with offline commands](docs/screenshots/06-chat-commands.png) **Offline slash commands and achievement toasts** |
+| ![Command palette](docs/screenshots/19-command-palette.png) **Command palette** | ![Keyboard shortcuts](docs/screenshots/21-keyboard-shortcuts.png) **Keyboard shortcuts** |
+| ![Focus session](docs/screenshots/22-focus-session.png) **Focus session** | ![Notes](docs/screenshots/09-notes.png) **Notes** |
+| ![Vault](docs/screenshots/13-vault.png) **Vault and achievements** | ![Appearance settings](docs/screenshots/15-settings-appearance.png) **Appearance settings** |
+
+**Themes**
+
+| Arc | Synthwave | Ghost |
+| --- | --- | --- |
+| ![Arc theme](docs/screenshots/23-theme-arc.png) | ![Synthwave theme](docs/screenshots/24-theme-synthwave.png) | ![Ghost theme](docs/screenshots/25-theme-ghost.png) |
+
+| Ultron Protocol (unlocked) | Overdrive (unlocked) |
+| --- | --- |
+| ![Ultron Protocol theme](docs/screenshots/27-theme-ultron.png) | ![Overdrive theme](docs/screenshots/31-theme-overdrive.png) |
+
+**Real model connections**
+
+| Local Ollama — connection test | Local Ollama — chat reply |
+| --- | --- |
+| ![Ollama connection test](docs/screenshots/33-settings-brain-ollama.png) | ![Ollama chat reply](docs/screenshots/32-chat-ollama.png) |
+| **Free LLM API — connection test** | **Free LLM API — chat reply** |
+| ![Free LLM API connection test](docs/screenshots/34-settings-brain-freellm.png) | ![Free LLM API chat reply](docs/screenshots/35-chat-freellm.png) |
+
+All 34 screenshots are in [`docs/screenshots/`](docs/screenshots). Regenerate them with `npm run build && FREELLM_API_KEY=<key> node scripts/capture-showcase.mjs`.
+
 ## Quick start
 
 ```powershell
